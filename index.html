@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart and Saul Travel</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load React and ReactDOM from CDNs -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <!-- Load Babel to transform JSX to JavaScript -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <!-- This is the root div where our React application will be rendered -->
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // Custom SVG components for all icons, replacing the external library.
+    const MailIcon = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    );
+    const CalendarCheckIcon = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m19 21 2-2 4 4"/><path d="m16 16 2-2 4 4"/></svg>
+    );
+    const FileTextIcon = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
+    );
+    const ShoppingBagIcon = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    );
+    const InstagramIcon = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.5" y1="6.5" y2="6.5"/></svg>
+    );
+    const TiktokIcon = () => (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 50 50"
+        fill="currentColor"
+        className="w-6 h-6"
+      >
+        <path d="M 9 4 C 6.2495759 4 4 6.2495759 4 9 L 4 41 C 4 43.750424 6.2495759 46 9 46 L 41 46 C 43.750424 46 46 43.750424 46 41 L 46 9 C 46 6.2495759 43.750424 4 41 4 L 9 4 z M 9 6 L 41 6 C 42.671576 6 44 7.3284241 44 9 L 44 41 C 44 42.671576 42.671576 44 41 44 L 9 44 C 7.3284241 44 6 42.671576 6 41 L 6 9 C 6 7.3284241 7.3284241 6 9 6 z M 26.042969 10 A 1.0001 1.0001 0 0 0 25.042969 10.998047 C 25.042969 10.998047 25.031984 15.873262 25.021484 20.759766 C 25.016184 23.203017 25.009799 25.64879 25.005859 27.490234 C 25.001922 29.331679 25 30.496833 25 30.59375 C 25 32.409009 23.351421 33.892578 21.472656 33.892578 C 19.608867 33.892578 18.121094 32.402853 18.121094 30.539062 C 18.121094 28.675273 19.608867 27.1875 21.472656 27.1875 C 21.535796 27.1875 21.663054 27.208245 21.880859 27.234375 A 1.0001 1.0001 0 0 0 23 26.240234 L 23 22.039062 A 1.0001 1.0001 0 0 0 22.0625 21.041016 C 21.906673 21.031216 21.710581 21.011719 21.472656 21.011719 C 16.223131 21.011719 11.945313 25.289537 11.945312 30.539062 C 11.945312 35.788589 16.223131 40.066406 21.472656 40.066406 C 26.72204 40.066409 31 35.788588 31 30.539062 L 31 21.490234 C 32.454611 22.653646 34.267517 23.390625 36.269531 23.390625 C 36.542588 23.390625 36.802305 23.374442 37.050781 23.351562 A 1.0001 1.0001 0 0 0 37.958984 22.355469 L 37.958984 17.685547 A 1.0001 1.0001 0 0 0 37.03125 16.6875 C 33.886609 16.461891 31.379838 14.012216 31.052734 10.896484 A 1.0001 1.0001 0 0 0 30.058594 10 L 26.042969 10 z M 27.041016 12 L 29.322266 12 C 30.049047 15.2987 32.626734 17.814404 35.958984 18.445312 L 35.958984 21.310547 C 33.820114 21.201935 31.941489 20.134948 30.835938 18.453125 A 1.0001 1.0001 0 0 0 29 19.003906 L 29 30.539062 C 29 34.707538 25.641273 38.066406 21.472656 38.066406 C 17.304181 38.066406 13.945312 34.707538 13.945312 30.539062 C 13.945312 26.538539 17.066083 23.363182 21 23.107422 L 21 25.283203 C 18.286416 25.535721 16.121094 27.762246 16.121094 30.539062 C 16.121094 33.483274 18.528445 35.892578 21.472656 35.892578 C 24.401892 35.892578 27 33.586491 27 30.59375 C 27 30.64267 27.001859 29.335571 27.005859 27.494141 C 27.009759 25.65271 27.016224 23.20692 27.021484 20.763672 C 27.030884 16.376775 27.039186 12.849206 27.041016 12 z"></path>
+      </svg>
+    );
+    const FacebookIcon = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    );
+    const GlobeIcon = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M2 12h20"/></svg>
+    );
+    const GiftIcon = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><polyline points="20 12 12 2 4 12"/><line x1="12" x2="12" y1="22" y2="12"/><path d="M20 12a4 4 0 1 1-8 0 4 4 0 1 1-8 0"/></svg>
+    );
+    const SignalIcon = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M2 20h.01"/><path d="M7 20h.01"/><path d="M12 20h.01"/><path d="M17 20h.01"/><path d="M22 20h.01"/></svg>
+    );
+    const GraduationCapIcon = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M21.5 16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h15.5a2 2 0 0 1 2 2v9z"/><path d="M12 22v-6"/><path d="M17 22v-6"/><path d="M7 22v-6"/><path d="M2 16h20"/></svg>
+    );
+    const ShieldIcon = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    );
+    const YoutubeIcon = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6"><path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2z"/><path d="M12 16.5l-4.5-3V7.5L12 10.5l4.5-3v6l-4.5 3z"/></svg>
+    );
+
+    // Custom SVG component for a road-themed separator.
+    const RoadSeparator = () => (
+      <svg className="w-full" viewBox="0 0 400 20" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M0 10 C 100 -5, 300 25, 400 10"
+          stroke="#03a79e"
+          strokeWidth="2"
+          fill="none"
+          strokeLinecap="round"
+          strokeDasharray="15, 8, 3, 8"
+        />
+      </svg>
+    );
+
+    // The main App component for the Linktree-style page.
+    const App = () => {
+      // Define the user's profile information and links.
+      // You can easily edit these values to customize your page.
+      const [profile] = useState({
+        name: "Heart and Saul Travel",
+        bio: "Digital Marketer | Content Creator | Full-Time Traveler",
+        avatarUrl: "https://drive.google.com/uc?id=1Rbpg_SaECVEWTMazmWD75P_HEK8q0wI-",
+      });
+
+      const [businessLinks] = useState([
+        { name: "Send us an Email", url: "mailto:heartandsaultravel@gmail.com", icon: MailIcon },
+        { name: "Book an Informational Zoom Session with us", url: "https://form.jotform.com/240035827099157", icon: CalendarCheckIcon },
+        { name: "Our Media Kit", url: "https://drive.google.com/file/d/14hRZ3VVY0F9miWGzTOrH2VA_zoiuYE_Q/view?usp=sharing", icon: FileTextIcon },
+        { name: "Shop our Amazon Storefront", url: "https://www.amazon.com/shop/heartandsaultravel", icon: ShoppingBagIcon },
+      ]);
+      
+      const [socialLinks] = useState([
+        { name: "Follow Us on Instagram", url: "https://www.instagram.com/heartandsaultravel", icon: InstagramIcon },
+        { name: "Follow Us on TikTok", url: "http://www.tiktok.com/@heartandsaultravel", icon: TiktokIcon },
+        { name: "Follow Us on Facebook", url: "https://www.facebook.com/profile.php?id=100091103070013", icon: FacebookIcon },
+        { name: "Subscribe to our YouTube", url: "https://www.youtube.com/@heartandsaultravel", icon: YoutubeIcon },
+        { name: "Follow us On Lemon8", url: "https://v.lemon8-app.com/s/OgsTpdrvk", icon: GlobeIcon },
+      ]);
+
+      const [shopLinks] = useState([
+        { name: "Get 7% OFF select MORryde items!", url: "https://shopmorryde.com/?ref=heartandsaul", icon: GiftIcon },
+        { name: "10% OFF Andersen Hitches", url: "https://spn.so/9xb8m41e", icon: GiftIcon, code: "HEARTANDSAULTRAVEL10" },
+        { name: "$35 OFF ConnecTen Internet", url: "https://connecteninternet.com/discount/SAUL35", icon: SignalIcon, code: "SAUL35" },
+        { name: "Up to 20% OFF Miacademy", url: "http://www.miacademy.com", icon: GraduationCapIcon, code: "HEART20" },
+        { name: "Free Health Insurance Quotes", url: "https://calendly.com/premierhealthadvising/free-nationwide-ppo-quotes-heartandsaultravel", icon: ShieldIcon, code: null },
+      ]);
+
+      return (
+        // Main container with a light background, centered content, and full viewport height.
+        <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-[#f7cf9c] font-sans">
+          
+          {/* Container for the user profile section. */}
+          <div className="flex flex-col items-center mb-8">
+            {/* Profile image with a rounded full shape, with the border color updated to a brand color. */}
+            <img
+              src={profile.avatarUrl}
+              alt="Profile Avatar"
+              className="w-24 h-24 sm:w-32 sm:h-32 rounded-full border-2 border-[#03a79e] object-cover mb-4"
+            />
+            
+            {/* User's name. */}
+            <h1 className="text-2xl sm:text-3xl font-bold text-center text-[#03a79e]">{profile.name}</h1>
+            
+            {/* User's bio or description, with a new brand color for contrast. */}
+            <p className="text-sm sm:text-base text-[#f47b4d] text-center mt-2">{profile.bio}</p>
+            
+            {/* New container for the social media icons */}
+            <div className="flex justify-center space-x-6 mt-4">
+              {socialLinks.map((link, index) => (
+                <a
+                  key={index}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-zinc-600 hover:text-[#03a79e] transition-colors duration-200"
+                >
+                  <link.icon className="w-8 h-8" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Container for the list of links. */}
+          <div className="w-full max-w-lg space-y-4">
+            {/* Map through the business links array. */}
+            {businessLinks.map((link, index) => (
+              <a
+                key={index}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                // Button styling with brand colors for background and text, with a high-contrast hover effect.
+                className="flex items-center justify-center w-full px-6 py-4 font-medium rounded-full shadow-lg 
+                           bg-[#f47b4d] text-zinc-900 hover:bg-[#03a79e] hover:text-[#f7cf9c] transition-colors duration-200 ease-in-out"
+              >
+                {/* Render the icon component for the link. */}
+                <link.icon className="h-6 w-6 mr-3" />
+                <span>{link.name}</span>
+              </a>
+            ))}
+
+            {/* Themed visual separator in the shape of a wiggly double-dashed line. */}
+            <div className="flex items-center justify-center my-8">
+                <RoadSeparator />
+            </div>
+            
+            {/* Map through the social links array. */}
+            {socialLinks.map((link, index) => (
+              <a
+                key={index}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                // Button styling with brand colors for background and text, with a high-contrast hover effect.
+                className="flex items-center justify-center w-full px-6 py-4 font-medium rounded-full shadow-lg 
+                           bg-[#f47b4d] text-zinc-900 hover:bg-[#03a79e] hover:text-[#f7cf9c] transition-colors duration-200 ease-in-out"
+              >
+                {/* Render the icon component for the link. */}
+                <link.icon className="h-6 w-6 mr-3" />
+                <span>{link.name}</span>
+              </a>
+            ))}
+            
+            {/* Themed visual separator for the affiliate link. */}
+            <div className="flex items-center justify-center my-8">
+                <RoadSeparator />
+            </div>
+            
+            {/* Map through the shop link array. */}
+            {shopLinks.map((link, index) => (
+              <div key={index} className="flex flex-col items-center">
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-col items-center justify-center w-full px-6 py-4 font-medium rounded-full shadow-lg 
+                             bg-[#f47b4d] text-zinc-900 hover:bg-[#03a79e] hover:text-[#f7cf9c] transition-colors duration-200 ease-in-out"
+                >
+                  <div className="flex items-center mb-1">
+                    <link.icon className="h-6 w-6 mr-3" />
+                    <span>{link.name}</span>
+                  </div>
+                  {link.code && (
+                    <span className="text-xs font-semibold">{link.code}</span>
+                  )}
+                </a>
+              </div>
+            ))}
+          </div>
+          
+          {/* Footer section at the bottom of the page. */}
+          <div className="text-xs text-zinc-800 mt-8">
+            <p>
+              Powered by{" "}
+              <a
+                href="#"
+                className="hover:underline transition-colors duration-200"
+                rel="noopener noreferrer"
+              >
+                React and Tailwind CSS
+              </a>
+            </p>
+          </div>
+        </div>
+      );
+    };
+
+    // Render the React app to the root div.
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+
+  </script>
+
+  <style>
+    /* Custom CSS to prevent the SVG icon from being squished */
+    .w-8.h-8 {
+        flex-shrink: 0;
+    }
+  </style>
+</body>
+</html>
